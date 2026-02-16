@@ -1,0 +1,495 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.effect.*?>
+
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="x404.kouldyeri.controller.ClientController"
+           style="-fx-background-color: #0a0a0a;">
+
+    <!-- Contenu principal -->
+    <BorderPane>
+
+        <!-- Header moderne rouge et noir -->
+        <top>
+            <HBox alignment="CENTER_LEFT" spacing="20" style="-fx-padding: 20 40; -fx-background-color: linear-gradient(to right, #1a0000, #0a0a0a); -fx-border-color: #CE1126; -fx-border-width: 0 0 2 0;">
+
+                <!-- Logo + Nom -->
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <StackPane>
+                        <Circle radius="28" style="-fx-fill: linear-gradient(to bottom right, #CE1126, #8B0000);"/>
+                        <ImageView fitWidth="40" fitHeight="40" preserveRatio="true">
+                            <image>
+                                <Image url="@images/logo.png"/>
+                            </image>
+                        </ImageView>
+                        <effect>
+                            <DropShadow color="rgba(206,17,38,0.8)" radius="15" offsetY="0"/>
+                        </effect>
+                    </StackPane>
+                    <Label text="KoulDyeri" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: white; -fx-effect: dropshadow(gaussian, #CE1126, 10, 0, 0, 0);"/>
+                </HBox>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <!-- Menu de navigation -->
+                <HBox spacing="15" alignment="CENTER">
+                    <Button text="Accueil" style="-fx-background-color: #CE1126; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 12 25; -fx-background-radius: 25; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(206,17,38,0.6), 10, 0, 0, 3);"/>
+                    <Button text="Services" style="-fx-background-color: transparent; -fx-text-fill: #CE1126; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 12 25; -fx-background-radius: 25; -fx-border-color: #CE1126; -fx-border-width: 2; -fx-border-radius: 25; -fx-cursor: hand;"/>
+                    <Button text="Commandes" style="-fx-background-color: transparent; -fx-text-fill: #CE1126; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 12 25; -fx-background-radius: 25; -fx-border-color: #CE1126; -fx-border-width: 2; -fx-border-radius: 25; -fx-cursor: hand;"/>
+                    <Button text="Contact" style="-fx-background-color: transparent; -fx-text-fill: #CE1126; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 12 25; -fx-background-radius: 25; -fx-border-color: #CE1126; -fx-border-width: 2; -fx-border-radius: 25; -fx-cursor: hand;"/>
+                </HBox>
+
+                <!-- Profil + Déconnexion + Fermer -->
+                <HBox spacing="15" alignment="CENTER">
+                    <StackPane fx:id="profileIcon" onMouseClicked="#handleShowProfilePopup" style="-fx-cursor: hand;">
+                        <Circle fx:id="headerProfileCircle" radius="25" style="-fx-fill: linear-gradient(to bottom right, #CE1126, #8B0000); -fx-stroke: white; -fx-stroke-width: 3;"/>
+                        <Label fx:id="lblHeaderProfileInitials" text="CL" style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+                        <effect>
+                            <DropShadow color="rgba(206,17,38,0.8)" radius="12" offsetY="0"/>
+                        </effect>
+                    </StackPane>
+
+                    <Button fx:id="btnDeconnexion" text="🚪 Déconnexion" onAction="#handleDeconnexion"
+                            style="-fx-background-color: transparent; -fx-text-fill: #CE1126; -fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 20; -fx-border-color: #CE1126; -fx-border-width: 2; -fx-border-radius: 20; -fx-cursor: hand;"/>
+
+                    <Button fx:id="btnFermer" text="✖" onAction="#handleFermerFenetre"
+                            style="-fx-background-color: #CE1126; -fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold; -fx-padding: 8 15; -fx-background-radius: 20; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(206,17,38,0.6), 10, 0, 0, 3);"/>
+                </HBox>
+            </HBox>
+        </top>
+
+        <!-- Contenu central AVEC SCROLLBAR -->
+        <center>
+            <ScrollPane fitToWidth="true" fitToHeight="true"
+                        vbarPolicy="ALWAYS"
+                        hbarPolicy="NEVER"
+                        style="-fx-background: #0a0a0a; -fx-background-color: #0a0a0a;">
+                <style>
+                    .scroll-bar:vertical {
+                    -fx-background-color: #1a0000;
+                    -fx-background-radius: 10;
+                    }
+                    .scroll-bar:vertical .thumb {
+                    -fx-background-color: #CE1126;
+                    -fx-background-radius: 10;
+                    }
+                    .scroll-bar:vertical .thumb:hover {
+                    -fx-background-color: #FF1435;
+                    }
+                    .scroll-bar:vertical .increment-button,
+                    .scroll-bar:vertical .decrement-button {
+                    -fx-background-color: transparent;
+                    -fx-padding: 0;
+                    }
+                </style>
+
+                <VBox spacing="50" style="-fx-padding: 60 80; -fx-background-color: #0a0a0a;">
+
+                    <!-- Hero Section avec Photo et Nom -->
+                    <VBox spacing="30" alignment="CENTER" style="-fx-padding: 40 0; -fx-background-color: linear-gradient(to bottom, #1a0000, #0a0a0a); -fx-background-radius: 30; -fx-border-color: #CE1126; -fx-border-width: 2; -fx-border-radius: 30;">
+                        <effect>
+                            <DropShadow color="rgba(206,17,38,0.4)" radius="30" offsetY="10"/>
+                        </effect>
+
+                        <!-- Photo de profil -->
+                        <StackPane>
+                            <Circle radius="85" style="-fx-fill: #CE1126; -fx-opacity: 0.2;"/>
+                            <Circle fx:id="sidebarProfileCircle" radius="75" style="-fx-fill: linear-gradient(to bottom right, #CE1126, #8B0000); -fx-stroke: white; -fx-stroke-width: 5;">
+                                <effect>
+                                    <DropShadow color="rgba(206,17,38,0.9)" radius="35" offsetY="0"/>
+                                </effect>
+                            </Circle>
+                            <Label fx:id="lblProfileInitials" text="CL" style="-fx-text-fill: white; -fx-font-size: 52px; -fx-font-weight: bold;"/>
+                        </StackPane>
+
+                        <!-- Nom de l'utilisateur -->
+                        <VBox spacing="10" alignment="CENTER">
+                            <Label fx:id="lblProfileName" text="Nom de l'utilisateur"
+                                   style="-fx-font-size: 40px; -fx-font-weight: bold; -fx-text-fill: white; -fx-effect: dropshadow(gaussian, #CE1126, 15, 0, 0, 0);"/>
+                            <Label fx:id="lblProfileRole" text="👤 Utilisateur"
+                                   style="-fx-font-size: 18px; -fx-text-fill: #CE1126; -fx-font-weight: 600; -fx-background-color: rgba(206,17,38,0.2); -fx-padding: 8 20; -fx-background-radius: 20;"/>
+                        </VBox>
+
+                        <!-- Points de Fidélité Badge -->
+                        <HBox spacing="15" alignment="CENTER" style="-fx-padding: 15 0 0 0;">
+                            <VBox spacing="8" alignment="CENTER" style="-fx-background-color: linear-gradient(to bottom, #FFD700, #FFA500); -fx-padding: 20 40; -fx-background-radius: 25; -fx-border-color: white; -fx-border-width: 3; -fx-border-radius: 25;">
+                                <effect>
+                                    <DropShadow color="rgba(255,215,0,0.8)" radius="25" offsetY="0"/>
+                                </effect>
+                                <Label text="🏆" style="-fx-font-size: 40px;"/>
+                                <Label fx:id="lblPointsFidelite" text="0 Points"
+                                       style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #1a0000;"/>
+                                <Label text="Points de Fidélité"
+                                       style="-fx-font-size: 14px; -fx-text-fill: #1a0000; -fx-font-weight: bold;"/>
+                                <!-- 3 BOUTONS DANS LE BADGE -->
+                                <HBox spacing="8" alignment="CENTER" style="-fx-padding: 10 0 0 0;">
+                                    <Button text="ℹ️ Infos" onAction="#handleAfficherInfosProgramme"
+                                            style="-fx-background-color: #CE1126; -fx-text-fill: white; -fx-font-size: 10px; -fx-font-weight: bold; -fx-padding: 8 12; -fx-background-radius: 12; -fx-cursor: hand; -fx-border-color: white; -fx-border-width: 2; -fx-border-radius: 12;"/>
+                                    <Button text="🔄 Utiliser" onAction="#handleUtiliserPoints"
+                                            style="-fx-background-color: white; -fx-text-fill: #CE1126; -fx-font-size: 10px; -fx-font-weight: bold; -fx-padding: 8 12; -fx-background-radius: 12; -fx-cursor: hand; -fx-border-color: #CE1126; -fx-border-width: 2; -fx-border-radius: 12;"/>
+                                    <Button text="💰 Solde" onAction="#handleAfficherSoldeArgent"
+                                            style="-fx-background-color: #1a0000; -fx-text-fill: #FFD700; -fx-font-size: 10px; -fx-font-weight: bold; -fx-padding: 8 12; -fx-background-radius: 12; -fx-cursor: hand; -fx-border-color: white; -fx-border-width: 2; -fx-border-radius: 12;"/>
+                                </HBox>
+                            </VBox>
+                        </HBox>
+
+                        <!-- Message de bienvenue -->
+                        <VBox spacing="8" alignment="CENTER" style="-fx-padding: 20 0 0 0;">
+                            <Label text="Bienvenue dans votre espace"
+                                   style="-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: white; -fx-effect: dropshadow(gaussian, #CE1126, 12, 0, 0, 0);"/>
+                            <Label fx:id="lblWelcomeMessage" text="Découvrez nos services exclusifs"
+                                   style="-fx-font-size: 18px; -fx-text-fill: rgba(255,255,255,0.8);"/>
+                        </VBox>
+                    </VBox>
+
+                    <!-- Services Grid -->
+                    <GridPane hgap="30" vgap="30" alignment="CENTER">
+
+                        <!-- Service 1: Catalogue -->
+                        <VBox spacing="20" alignment="CENTER" GridPane.columnIndex="0" GridPane.rowIndex="0" prefWidth="280" prefHeight="340"
+                              style="-fx-background-color: linear-gradient(to bottom, #1a0000, #0a0a0a); -fx-background-radius: 25; -fx-padding: 35; -fx-border-color: #CE1126; -fx-border-width: 2; -fx-border-radius: 25;">
+                            <effect>
+                                <DropShadow color="rgba(206,17,38,0.5)" radius="25" offsetY="10"/>
+                            </effect>
+                            <StackPane>
+                                <Circle radius="55" style="-fx-fill: rgba(206,17,38,0.2);"/>
+                                <Circle radius="50" style="-fx-fill: linear-gradient(to bottom right, #CE1126, #8B0000);"/>
+                                <Label text="🛍️" style="-fx-font-size: 55px;"/>
+                            </StackPane>
+                            <VBox spacing="10" alignment="CENTER">
+                                <Label text="Catalogue" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                                <Label text="Parcourez notre collection" wrapText="true" alignment="CENTER" maxWidth="220"
+                                       style="-fx-font-size: 13px; -fx-text-fill: rgba(255,255,255,0.7);"/>
+                            </VBox>
+                            <Region VBox.vgrow="ALWAYS"/>
+                            <Button text="Explorer →"
+                                    style="-fx-background-color: linear-gradient(to right, #CE1126, #8B0000); -fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold; -fx-padding: 14 35; -fx-background-radius: 25; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(206,17,38,0.7), 12, 0, 0, 4);"/>
+                        </VBox>
+
+                        <!-- Service 2: Commandes -->
+                        <VBox spacing="20" alignment="CENTER" GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="280" prefHeight="340"
+                              style="-fx-background-color: linear-gradient(to bottom, #1a0000, #0a0a0a); -fx-background-radius: 25; -fx-padding: 35; -fx-border-color: #CE1126; -fx-border-width: 2; -fx-border-radius: 25;">
+                            <effect>
+                                <DropShadow color="rgba(206,17,38,0.5)" radius="25" offsetY="10"/>
+                            </effect>
+                            <StackPane>
+                                <Circle radius="55" style="-fx-fill: rgba(206,17,38,0.2);"/>
+                                <Circle radius="50" style="-fx-fill: linear-gradient(to bottom right, #CE1126, #8B0000);"/>
+                                <Label text="📦" style="-fx-font-size: 55px;"/>
+                            </StackPane>
+                            <VBox spacing="10" alignment="CENTER">
+                                <Label text="Mes Commandes" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                                <Label text="Suivez vos livraisons" wrapText="true" alignment="CENTER" maxWidth="220"
+                                       style="-fx-font-size: 13px; -fx-text-fill: rgba(255,255,255,0.7);"/>
+                            </VBox>
+                            <Region VBox.vgrow="ALWAYS"/>
+                            <Button text="Voir tout →"
+                                    style="-fx-background-color: linear-gradient(to right, #CE1126, #8B0000); -fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold; -fx-padding: 14 35; -fx-background-radius: 25; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(206,17,38,0.7), 12, 0, 0, 4);"/>
+                        </VBox>
+
+                        <!-- Service 3: Profil -->
+                        <VBox spacing="20" alignment="CENTER" GridPane.columnIndex="2" GridPane.rowIndex="0" prefWidth="280" prefHeight="340"
+                              style="-fx-background-color: linear-gradient(to bottom, #1a0000, #0a0a0a); -fx-background-radius: 25; -fx-padding: 35; -fx-border-color: #CE1126; -fx-border-width: 2; -fx-border-radius: 25;">
+                            <effect>
+                                <DropShadow color="rgba(206,17,38,0.5)" radius="25" offsetY="10"/>
+                            </effect>
+                            <StackPane>
+                                <Circle radius="55" style="-fx-fill: rgba(206,17,38,0.2);"/>
+                                <Circle radius="50" style="-fx-fill: linear-gradient(to bottom right, #CE1126, #8B0000);"/>
+                                <Label text="👤" style="-fx-font-size: 55px;"/>
+                            </StackPane>
+                            <VBox spacing="10" alignment="CENTER">
+                                <Label text="Mon Profil" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                                <Label text="Gérez vos informations" wrapText="true" alignment="CENTER" maxWidth="220"
+                                       style="-fx-font-size: 13px; -fx-text-fill: rgba(255,255,255,0.7);"/>
+                            </VBox>
+                            <Region VBox.vgrow="ALWAYS"/>
+                            <Button text="Modifier →" onAction="#handleShowProfilePopup"
+                                    style="-fx-background-color: linear-gradient(to right, #CE1126, #8B0000); -fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold; -fx-padding: 14 35; -fx-background-radius: 25; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(206,17,38,0.7), 12, 0, 0, 4);"/>
+                        </VBox>
+
+                        <!-- Service 4: Support -->
+                        <VBox spacing="20" alignment="CENTER" GridPane.columnIndex="0" GridPane.rowIndex="1" GridPane.columnSpan="3" prefWidth="900" prefHeight="220"
+                              style="-fx-background-color: linear-gradient(to right, #1a0000, #0a0a0a, #1a0000); -fx-background-radius: 25; -fx-padding: 40; -fx-border-color: #CE1126; -fx-border-width: 3; -fx-border-radius: 25;">
+                            <effect>
+                                <DropShadow color="rgba(206,17,38,0.6)" radius="30" offsetY="10"/>
+                            </effect>
+                            <HBox spacing="50" alignment="CENTER">
+                                <StackPane>
+                                    <Circle radius="65" style="-fx-fill: rgba(206,17,38,0.2);"/>
+                                    <Circle radius="60" style="-fx-fill: linear-gradient(to bottom right, #CE1126, #8B0000);"/>
+                                    <Label text="💬" style="-fx-font-size: 60px;"/>
+                                </StackPane>
+                                <VBox spacing="12" alignment="CENTER_LEFT">
+                                    <Label text="Besoin d'aide ?" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: white; -fx-effect: dropshadow(gaussian, #CE1126, 10, 0, 0, 0);"/>
+                                    <Label text="Notre équipe est disponible 24/7 pour répondre à vos questions"
+                                           style="-fx-font-size: 15px; -fx-text-fill: rgba(255,255,255,0.8);"/>
+                                </VBox>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Button text="Contacter le support"
+                                        style="-fx-background-color: linear-gradient(to right, #CE1126, #8B0000); -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 18 40; -fx-background-radius: 30; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(206,17,38,0.8), 15, 0, 0, 5);"/>
+                            </HBox>
+                        </VBox>
+                    </GridPane>
+
+                    <!-- Section Produits -->
+                    <VBox spacing="35" alignment="CENTER" style="-fx-background-color: linear-gradient(to bottom, #1a0000, #0a0a0a); -fx-background-radius: 30; -fx-padding: 50; -fx-border-color: #CE1126; -fx-border-width: 2; -fx-border-radius: 30;">
+                        <effect>
+                            <DropShadow color="rgba(206,17,38,0.4)" radius="25" offsetY="10"/>
+                        </effect>
+
+                        <!-- Titre de la section -->
+                        <VBox spacing="12" alignment="CENTER">
+                            <Label text="NOS PRODUITS TRADITIONNELS"
+                                   style="-fx-font-size: 36px; -fx-font-weight: bold; -fx-text-fill: white; -fx-effect: dropshadow(gaussian, #CE1126, 15, 0, 0, 0);"/>
+                            <Label text="Découvrez nos spécialités tunisiennes authentiques"
+                                   style="-fx-font-size: 17px; -fx-text-fill: #CE1126;"/>
+                        </VBox>
+
+                        <!-- Grille de Produits -->
+                        <GridPane hgap="25" vgap="25" alignment="CENTER">
+
+                            <!-- Produit 1: Hrisa -->
+                            <VBox spacing="15" alignment="CENTER" GridPane.columnIndex="0" GridPane.rowIndex="0" prefWidth="220" prefHeight="310"
+                                  style="-fx-background-color: #1a0000; -fx-background-radius: 20; -fx-padding: 20; -fx-border-color: #CE1126; -fx-border-width: 2; -fx-border-radius: 20; -fx-cursor: hand;">
+                                <effect>
+                                    <DropShadow color="rgba(206,17,38,0.5)" radius="18" offsetY="8"/>
+                                </effect>
+                                <StackPane>
+                                    <Circle radius="65" style="-fx-fill: rgba(206,17,38,0.2);"/>
+                                    <Circle radius="60" style="-fx-fill: white;"/>
+                                    <ImageView fitWidth="110" fitHeight="110" preserveRatio="true">
+                                        <image>
+                                            <Image url="@images/hrisa.jpg"/>
+                                        </image>
+                                    </ImageView>
+                                </StackPane>
+                                <VBox spacing="6" alignment="CENTER">
+                                    <Label text="Hrisa" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                                    <Label text="Pâte traditionnelle épicée" wrapText="true" alignment="CENTER" maxWidth="180"
+                                           style="-fx-font-size: 12px; -fx-text-fill: rgba(255,255,255,0.7);"/>
+                                </VBox>
+                                <Label text="12.500 DT" style="-fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: #CE1126; -fx-background-color: white; -fx-padding: 6 18; -fx-background-radius: 18;"/>
+                            </VBox>
+
+                            <!-- Produit 2: Ofeh -->
+                            <VBox spacing="15" alignment="CENTER" GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="220" prefHeight="310"
+                                  style="-fx-background-color: #1a0000; -fx-background-radius: 20; -fx-padding: 20; -fx-border-color: #CE1126; -fx-border-width: 2; -fx-border-radius: 20; -fx-cursor: hand;">
+                                <effect>
+                                    <DropShadow color="rgba(206,17,38,0.5)" radius="18" offsetY="8"/>
+                                </effect>
+                                <StackPane>
+                                    <Circle radius="65" style="-fx-fill: rgba(206,17,38,0.2);"/>
+                                    <Circle radius="60" style="-fx-fill: white;"/>
+                                    <ImageView fitWidth="110" fitHeight="110" preserveRatio="true">
+                                        <image>
+                                            <Image url="@images/ofeh.jpg"/>
+                                        </image>
+                                    </ImageView>
+                                </StackPane>
+                                <VBox spacing="6" alignment="CENTER">
+                                    <Label text="Ofeh" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                                    <Label text="Pâte artisanale maison" wrapText="true" alignment="CENTER" maxWidth="180"
+                                           style="-fx-font-size: 12px; -fx-text-fill: rgba(255,255,255,0.7);"/>
+                                </VBox>
+                                <Label text="8.900 DT" style="-fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: #CE1126; -fx-background-color: white; -fx-padding: 6 18; -fx-background-radius: 18;"/>
+                            </VBox>
+
+                            <!-- Produit 3: Hrissa -->
+                            <VBox spacing="15" alignment="CENTER" GridPane.columnIndex="2" GridPane.rowIndex="0" prefWidth="220" prefHeight="310"
+                                  style="-fx-background-color: #1a0000; -fx-background-radius: 20; -fx-padding: 20; -fx-border-color: #CE1126; -fx-border-width: 2; -fx-border-radius: 20; -fx-cursor: hand;">
+                                <effect>
+                                    <DropShadow color="rgba(206,17,38,0.5)" radius="18" offsetY="8"/>
+                                </effect>
+                                <StackPane>
+                                    <Circle radius="65" style="-fx-fill: rgba(206,17,38,0.2);"/>
+                                    <Circle radius="60" style="-fx-fill: white;"/>
+                                    <ImageView fitWidth="110" fitHeight="110" preserveRatio="true">
+                                        <image>
+                                            <Image url="@images/hrissa.jpg"/>
+                                        </image>
+                                    </ImageView>
+                                </StackPane>
+                                <VBox spacing="6" alignment="CENTER">
+                                    <Label text="Hrissa" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                                    <Label text="Harissa tunisienne authentique" wrapText="true" alignment="CENTER" maxWidth="180"
+                                           style="-fx-font-size: 12px; -fx-text-fill: rgba(255,255,255,0.7);"/>
+                                </VBox>
+                                <Label text="6.500 DT" style="-fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: #CE1126; -fx-background-color: white; -fx-padding: 6 18; -fx-background-radius: 18;"/>
+                            </VBox>
+
+                            <!-- Produit 4: Twebel -->
+                            <VBox spacing="15" alignment="CENTER" GridPane.columnIndex="3" GridPane.rowIndex="0" prefWidth="220" prefHeight="310"
+                                  style="-fx-background-color: #1a0000; -fx-background-radius: 20; -fx-padding: 20; -fx-border-color: #CE1126; -fx-border-width: 2; -fx-border-radius: 20; -fx-cursor: hand;">
+                                <effect>
+                                    <DropShadow color="rgba(206,17,38,0.5)" radius="18" offsetY="8"/>
+                                </effect>
+                                <StackPane>
+                                    <Circle radius="65" style="-fx-fill: rgba(206,17,38,0.2);"/>
+                                    <Circle radius="60" style="-fx-fill: white;"/>
+                                    <ImageView fitWidth="110" fitHeight="110" preserveRatio="true">
+                                        <image>
+                                            <Image url="@images/twebel.jpg"/>
+                                        </image>
+                                    </ImageView>
+                                </StackPane>
+                                <VBox spacing="6" alignment="CENTER">
+                                    <Label text="Twebel" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                                    <Label text="Mélange d'épices tunisiennes" wrapText="true" alignment="CENTER" maxWidth="180"
+                                           style="-fx-font-size: 12px; -fx-text-fill: rgba(255,255,255,0.7);"/>
+                                </VBox>
+                                <Label text="5.200 DT" style="-fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: #CE1126; -fx-background-color: white; -fx-padding: 6 18; -fx-background-radius: 18;"/>
+                            </VBox>
+
+                            <!-- Produit 5: Malsouka -->
+                            <VBox spacing="18" alignment="CENTER" GridPane.columnIndex="0" GridPane.rowIndex="1" GridPane.columnSpan="4" prefWidth="920" prefHeight="290"
+                                  style="-fx-background-color: linear-gradient(to right, #1a0000, #0a0a0a, #1a0000); -fx-background-radius: 25; -fx-padding: 35; -fx-border-color: #CE1126; -fx-border-width: 3; -fx-border-radius: 25; -fx-cursor: hand;">
+                                <effect>
+                                    <DropShadow color="rgba(206,17,38,0.6)" radius="20" offsetY="10"/>
+                                </effect>
+                                <HBox spacing="45" alignment="CENTER">
+                                    <StackPane>
+                                        <Circle radius="85" style="-fx-fill: rgba(206,17,38,0.2);"/>
+                                        <Circle radius="80" style="-fx-fill: white;"/>
+                                        <ImageView fitWidth="140" fitHeight="140" preserveRatio="true">
+                                            <image>
+                                                <Image url="@images/malsouka.jpg"/>
+                                            </image>
+                                        </ImageView>
+                                    </StackPane>
+                                    <VBox spacing="16" alignment="CENTER_LEFT">
+                                        <Label text="Malsouka" style="-fx-font-size: 36px; -fx-font-weight: bold; -fx-text-fill: white; -fx-effect: dropshadow(gaussian, #CE1126, 10, 0, 0, 0);"/>
+                                        <Label text="Feuilles de brick traditionnelles faites à la main" wrapText="true" maxWidth="400"
+                                               style="-fx-font-size: 16px; -fx-text-fill: rgba(255,255,255,0.85);"/>
+                                        <Label text="Parfaites pour vos bricks et pastillas tunisiennes"
+                                               style="-fx-font-size: 14px; -fx-text-fill: #CE1126;"/>
+                                    </VBox>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <VBox spacing="18" alignment="CENTER">
+                                        <Label text="15.900 DT" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #CE1126; -fx-background-color: white; -fx-padding: 12 30; -fx-background-radius: 25;"/>
+                                        <Button text="Commander maintenant"
+                                                style="-fx-background-color: linear-gradient(to right, #CE1126, #8B0000); -fx-text-fill: white; -fx-font-size: 17px; -fx-font-weight: bold; -fx-padding: 16 45; -fx-background-radius: 30; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(206,17,38,0.8), 15, 0, 0, 5);"/>
+                                    </VBox>
+                                </HBox>
+                            </VBox>
+
+                        </GridPane>
+                    </VBox>
+
+                    <!-- Stats Section -->
+                    <HBox spacing="35" alignment="CENTER" style="-fx-padding: 30 0;">
+                        <VBox spacing="8" alignment="CENTER" style="-fx-background-color: linear-gradient(to bottom, #1a0000, #0a0a0a); -fx-padding: 30; -fx-background-radius: 25; -fx-border-color: #CE1126; -fx-border-width: 2; -fx-border-radius: 25;">
+                            <effect>
+                                <DropShadow color="rgba(206,17,38,0.5)" radius="20" offsetY="8"/>
+                            </effect>
+                            <Label text="0" style="-fx-font-size: 40px; -fx-font-weight: bold; -fx-text-fill: #CE1126; -fx-effect: dropshadow(gaussian, #CE1126, 10, 0, 0, 0);"/>
+                            <Label text="Commandes" style="-fx-font-size: 14px; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                        </VBox>
+                        <VBox spacing="8" alignment="CENTER" style="-fx-background-color: linear-gradient(to bottom, #1a0000, #0a0a0a); -fx-padding: 30; -fx-background-radius: 25; -fx-border-color: #CE1126; -fx-border-width: 2; -fx-border-radius: 25;">
+                            <effect>
+                                <DropShadow color="rgba(206,17,38,0.5)" radius="20" offsetY="8"/>
+                            </effect>
+                            <Label text="0" style="-fx-font-size: 40px; -fx-font-weight: bold; -fx-text-fill: #CE1126; -fx-effect: dropshadow(gaussian, #CE1126, 10, 0, 0, 0);"/>
+                            <Label text="En cours" style="-fx-font-size: 14px; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                        </VBox>
+                        <VBox spacing="8" alignment="CENTER" style="-fx-background-color: linear-gradient(to bottom, #1a0000, #0a0a0a); -fx-padding: 30; -fx-background-radius: 25; -fx-border-color: #CE1126; -fx-border-width: 2; -fx-border-radius: 25;">
+                            <effect>
+                                <DropShadow color="rgba(206,17,38,0.5)" radius="20" offsetY="8"/>
+                            </effect>
+                            <Label text="0" style="-fx-font-size: 40px; -fx-font-weight: bold; -fx-text-fill: #CE1126; -fx-effect: dropshadow(gaussian, #CE1126, 10, 0, 0, 0);"/>
+                            <Label text="Complétées" style="-fx-font-size: 14px; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                        </VBox>
+                    </HBox>
+
+                </VBox>
+            </ScrollPane>
+        </center>
+
+    </BorderPane>
+
+    <!-- Popup Profil Moderne Rouge et Noir -->
+    <StackPane fx:id="overlayPane" visible="false" style="-fx-background-color: rgba(0, 0, 0, 0.85);"
+               onMouseClicked="#handleCloseProfilePopup">
+
+        <VBox fx:id="profilePopup" spacing="0" maxWidth="500"
+              style="-fx-background-color: #0a0a0a; -fx-background-radius: 30; -fx-border-color: #CE1126; -fx-border-width: 3; -fx-border-radius: 30;"
+              onMouseClicked="#consumeEvent">
+            <effect>
+                <DropShadow color="rgba(206,17,38,0.8)" radius="50" offsetY="15"/>
+            </effect>
+
+            <!-- Header du popup -->
+            <VBox alignment="CENTER" spacing="22" style="-fx-padding: 50 40 40 40; -fx-background-color: linear-gradient(to bottom right, #CE1126, #8B0000); -fx-background-radius: 30 30 0 0;">
+                <StackPane fx:id="popupProfilePhoto">
+                    <Circle radius="75" style="-fx-fill: rgba(255,255,255,0.2);"/>
+                    <Circle fx:id="popupProfileCircle" radius="70" style="-fx-fill: white; -fx-stroke: rgba(255,255,255,0.5); -fx-stroke-width: 4;"/>
+                    <Label fx:id="lblPopupInitials" text="CL"
+                           style="-fx-text-fill: #CE1126; -fx-font-size: 44px; -fx-font-weight: bold;"/>
+                </StackPane>
+                <VBox spacing="8" alignment="CENTER">
+                    <Label fx:id="lblPopupNom" text="Client"
+                           style="-fx-text-fill: white; -fx-font-size: 30px; -fx-font-weight: bold;"/>
+                    <Label fx:id="lblPopupRole" text="👤 Utilisateur"
+                           style="-fx-text-fill: white; -fx-font-size: 15px; -fx-padding: 10 25; -fx-background-color: rgba(255,255,255,0.2); -fx-background-radius: 25;"/>
+                </VBox>
+            </VBox>
+
+            <!-- Infos détaillées -->
+            <VBox spacing="18" style="-fx-padding: 40; -fx-background-color: #0a0a0a;">
+                <!-- Email -->
+                <HBox spacing="22" alignment="CENTER_LEFT" style="-fx-padding: 20; -fx-background-color: #1a0000; -fx-background-radius: 18; -fx-border-color: #CE1126; -fx-border-width: 1; -fx-border-radius: 18;">
+                    <StackPane style="-fx-min-width: 55; -fx-min-height: 55; -fx-background-color: linear-gradient(to bottom right, #CE1126, #8B0000); -fx-background-radius: 15;">
+                        <Label text="📧" style="-fx-font-size: 26px;"/>
+                    </StackPane>
+                    <VBox spacing="6">
+                        <Label text="Email" style="-fx-font-size: 12px; -fx-text-fill: #CE1126; -fx-font-weight: bold;"/>
+                        <Label fx:id="lblPopupEmail" text="client@example.com"
+                               style="-fx-font-size: 16px; -fx-text-fill: white; -fx-font-weight: 600;"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Date de naissance -->
+                <HBox spacing="22" alignment="CENTER_LEFT" style="-fx-padding: 20; -fx-background-color: #1a0000; -fx-background-radius: 18; -fx-border-color: #CE1126; -fx-border-width: 1; -fx-border-radius: 18;">
+                    <StackPane style="-fx-min-width: 55; -fx-min-height: 55; -fx-background-color: linear-gradient(to bottom right, #CE1126, #8B0000); -fx-background-radius: 15;">
+                        <Label text="🎂" style="-fx-font-size: 26px;"/>
+                    </StackPane>
+                    <VBox spacing="6">
+                        <Label text="Date de naissance" style="-fx-font-size: 12px; -fx-text-fill: #CE1126; -fx-font-weight: bold;"/>
+                        <Label fx:id="lblPopupDateNaissance" text="01/01/1990"
+                               style="-fx-font-size: 16px; -fx-text-fill: white; -fx-font-weight: 600;"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Région -->
+                <HBox spacing="22" alignment="CENTER_LEFT" style="-fx-padding: 20; -fx-background-color: #1a0000; -fx-background-radius: 18; -fx-border-color: #CE1126; -fx-border-width: 1; -fx-border-radius: 18;">
+                    <StackPane style="-fx-min-width: 55; -fx-min-height: 55; -fx-background-color: linear-gradient(to bottom right, #CE1126, #8B0000); -fx-background-radius: 15;">
+                        <Label text="📍" style="-fx-font-size: 26px;"/>
+                    </StackPane>
+                    <VBox spacing="6">
+                        <Label text="Région" style="-fx-font-size: 12px; -fx-text-fill: #CE1126; -fx-font-weight: bold;"/>
+                        <Label fx:id="lblPopupRegion" text="Tunis"
+                               style="-fx-font-size: 16px; -fx-text-fill: white; -fx-font-weight: 600;"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <!-- Actions -->
+            <HBox spacing="18" alignment="CENTER" style="-fx-padding: 0 40 40 40; -fx-background-color: #0a0a0a; -fx-background-radius: 0 0 30 30;">
+                <Button text="✏️ Modifier" onAction="#handleModifierProfilFromPopup"
+                        style="-fx-background-color: linear-gradient(to right, #CE1126, #8B0000); -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 16 45; -fx-background-radius: 28; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(206,17,38,0.7), 15, 0, 0, 5);"
+                        maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                <Button text="✖" onAction="#handleCloseProfilePopup"
+                        style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold; -fx-padding: 16 28; -fx-background-radius: 28; -fx-border-color: #CE1126; -fx-border-width: 2; -fx-border-radius: 28; -fx-cursor: hand;"/>
+            </HBox>
+
+        </VBox>
+    </StackPane>
+
+</StackPane>
